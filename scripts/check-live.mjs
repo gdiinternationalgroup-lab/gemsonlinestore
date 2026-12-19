@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readdirSync,mkdirSync} from 'node:fs';
 const url='https://gdiinternationalgroup-lab.github.io/gemsonlinestore/';
-const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
 mkdirSync('live-check-results',{recursive:true});
 try{
  for(const [device,width,height] of [['desktop',1440,900],['phone',390,844]]){
